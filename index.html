@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SwiftShop - Modern E-commerce</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="logo">
+          <span class="logo-icon">⚡</span>
+          <span class="logo-text">SwiftShop</span>
+        </div>
+
+        <div class="nav-actions">
+          <button class="cart-btn" id="cartBtn">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M9 2L7 6"></path>
+              <path d="M17 6l-2-4"></path>
+              <path d="M7 6h10l2 14H5L7 6z"></path>
+            </svg>
+            <span class="cart-badge" id="cartBadge">0</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="main-container">
+      <!-- Sidebar Filters -->
+      <aside class="sidebar">
+        <div class="search-section">
+          <h3>Search Products</h3>
+          <div class="search-box">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Search for products..."
+            />
+            <svg
+              class="search-icon"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <h3>Categories</h3>
+          <div class="category-filters">
+            <button class="filter-btn active" data-category="all">
+              All Products
+            </button>
+            <button class="filter-btn" data-category="Electronics">
+              Electronics
+            </button>
+            <button class="filter-btn" data-category="Clothing">
+              Clothing
+            </button>
+            <button class="filter-btn" data-category="Home">
+              Home & Garden
+            </button>
+            <button class="filter-btn" data-category="Sports">Sports</button>
+          </div>
+        </div>
+
+        <div class="price-section">
+          <h3>Max Price</h3>
+          <div class="price-slider-container">
+            <input
+              type="range"
+              id="priceRange"
+              min="0"
+              max="2000"
+              value="2000"
+              step="50"
+            />
+            <div class="price-display">
+              <span>$0</span>
+              <span id="maxPrice">$2000</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Products Grid -->
+      <section class="products-section">
+        <div class="section-header">
+          <h1 class="section-title">Discover Products</h1>
+          <p class="section-subtitle">
+            Find your perfect match from our curated collection
+          </p>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" style="display: none">
+          <div class="empty-icon">🔍</div>
+          <h3>No Products Found</h3>
+          <p>Try adjusting your search or filters</p>
+        </div>
+
+        <!-- Products Container -->
+        <div class="products-grid" id="productsContainer">
+          <!-- Products will be dynamically inserted here -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+      <div class="cart-overlay" id="cartOverlay"></div>
+      <div class="cart-panel">
+        <div class="cart-header">
+          <h2>Shopping Cart</h2>
+          <button class="close-cart" id="closeCart">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="cart-empty" id="cartEmpty">
+          <div class="empty-cart-icon">🛒</div>
+          <p>Your cart is empty</p>
+          <small>Add items to get started</small>
+        </div>
+
+        <div class="cart-items" id="cartItems">
+          <!-- Cart items will be dynamically inserted here -->
+        </div>
+
+        <div class="cart-footer" id="cartFooter" style="display: none">
+          <div class="cart-total">
+            <span>Total:</span>
+            <span class="total-price" id="totalPrice">$0.00</span>
+          </div>
+          <button class="checkout-btn">Proceed to Checkout</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+      <span id="toastMessage">Item added to cart!</span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="products.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
